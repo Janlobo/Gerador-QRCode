@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  qrcode-generator:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app/static/qrcodes:/app/app/static/qrcodes
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    container_name: qrcode-app
